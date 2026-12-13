@@ -1,0 +1,156 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: radial-gradient(circle at top, #166534, #052e16 70%);
+  color: #f0fdf4;
+  min-height: 100vh;
+}
+
+.app { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+
+header { text-align: center; margin-bottom: 24px; }
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  color: #facc15;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+.subtitle { margin: 4px 0 0; font-size: 1.2rem; opacity: 0.9; }
+
+main { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 860px) {
+  main { grid-template-columns: 3fr 2fr; }
+  .stage { grid-row: span 2; }
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 20px;
+  backdrop-filter: blur(6px);
+}
+h2 { margin: 0 0 12px; font-size: 1.2rem; color: #bbf7d0; }
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 420px;
+  gap: 16px;
+}
+.label { font-size: 1.4rem; opacity: 0.9; margin: 0; }
+
+.countdown {
+  font-size: clamp(6rem, 20vw, 11rem);
+  font-weight: 900;
+  line-height: 1;
+  color: #facc15;
+  animation: pulse 1s ease-out;
+}
+@keyframes pulse {
+  0% { transform: scale(2); opacity: 0; }
+  30% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.85); opacity: 0.6; }
+}
+
+.rolling { font-size: 1.8rem; font-weight: 600; opacity: 0.7; min-height: 2.2rem; }
+
+.winner {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 900;
+  color: #fff;
+  background: linear-gradient(90deg, #facc15, #22c55e);
+  padding: 12px 32px;
+  border-radius: 16px;
+  color: #052e16;
+  animation: reveal 0.7s cubic-bezier(0.2, 1.6, 0.4, 1);
+  word-break: break-word;
+}
+@keyframes reveal {
+  from { transform: scale(0.2) rotate(-8deg); opacity: 0; }
+  to { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.controls { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  background: #22c55e;
+  color: #052e16;
+  font-weight: 700;
+}
+button:hover:not(:disabled) { filter: brightness(1.1); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.draw {
+  font-size: 1.6rem;
+  padding: 16px 40px;
+  background: #facc15;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(250, 204, 21, 0.35);
+}
+
+.seconds { display: flex; align-items: center; gap: 6px; }
+.seconds input { width: 60px; }
+
+input, textarea {
+  font: inherit;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.25);
+  color: inherit;
+  padding: 8px 10px;
+}
+textarea { width: 100%; resize: vertical; margin-bottom: 8px; }
+form button { width: 100%; }
+
+.stats { margin: 0; opacity: 0.75; }
+
+.names, .history { margin: 16px 0 0; padding: 0; max-height: 320px; overflow-y: auto; }
+.names { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.names li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 4px 4px 4px 12px;
+}
+.names li.done { opacity: 0.4; text-decoration: line-through; }
+.remove {
+  background: transparent;
+  color: inherit;
+  padding: 0 8px;
+  font-size: 1.1rem;
+}
+
+.history { padding-left: 24px; }
+.history li { padding: 4px 0; font-size: 1.1rem; }
+
+.actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.actions button { background: rgba(255, 255, 255, 0.15); color: inherit; }
+.actions .danger { background: #dc2626; color: #fff; }
+
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 10; }
+.confetti span {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 16px;
+  border-radius: 2px;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(720deg); opacity: 0.8; }
+}
